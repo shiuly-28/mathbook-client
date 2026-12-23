@@ -1,11 +1,12 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { User } from "../components/dashboard/user";
+import { User } from "./user";
+
 
 
 const menu = {
-  PLAYER: [["/dashboard", "আমার Booking"], ["/#turfs", "মাঠ খোঁজো"]],
+    PLAYER: [["/dashboard", "Booking"], ["/turfs", "মাঠ খোঁজো"]],
   OWNER: [["/dashboard", "Booking Request"], ["/dashboard/turfs", "আমার মাঠ"]],
   ADMIN: [["/dashboard", "Payments"], ["/dashboard/users", "Users"]],
 };
