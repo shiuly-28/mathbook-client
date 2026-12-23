@@ -55,7 +55,7 @@ export default function Navbar() {
         {/* Left: Brand Logo */}
         <Link href="/" className="flex shrink-0 items-center gap-2 text-xl font-bold text-green-700">
           <img src="/logo.svg" alt="MathBook logo" className="h-9 w-9" />
-          <span>MathBook</span>
+          <span>মাঠবুক</span>
         </Link>
 
         {/* Center: Pill Navigation (Original White/Green Theme) */}
