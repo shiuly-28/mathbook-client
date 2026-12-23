@@ -159,7 +159,7 @@ export default function Hero() {
           className="absolute inset-0 z-[1] origin-center will-change-transform"
         >
           <Image
-            src="/turf-field.jpg.jpeg"
+            src="/turf-field.jpg"
             alt="Football Turf Field"
             fill
             priority
@@ -226,7 +226,7 @@ export default function Hero() {
                 className="relative h-[62svh] sm:h-[70svh] md:h-[78svh] will-change-[clip-path,transform,opacity]"
               >
                 <Image
-                  src="/player-cutout.png.png"
+                  src="/player-cutout.png"
                   alt="Football Player"
                   width={800}
                   height={1000}
