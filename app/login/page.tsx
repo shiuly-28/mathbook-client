@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
+import GoogleButton from "../components/GoogleButton";
 
 const inputClass =
   "w-full rounded-lg border border-gray-300 p-3 outline-none focus:border-green-600 focus:ring-2 focus:ring-green-200";
@@ -65,12 +66,13 @@ export default function Login() {
           className="w-full rounded-lg bg-green-600 p-3 font-semibold text-white hover:bg-green-700 disabled:opacity-60">
           {loading ? "Login হচ্ছে..." : "Login"}
         </button>
-
+         <GoogleButton  />
         <p className="text-center text-sm">
           Account নেই?{" "}
           <Link href="/register" className="font-semibold text-green-600">Register করো</Link>
         </p>
       </form>
+     
     </div>
   );
 }

@@ -3,8 +3,10 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 type Turf = { id: string; name: string; location: string; pricePerHour: number };
-const field = "rounded-lg border border-gray-300 p-2";
-const pageButton = "rounded-lg border px-3 py-1 disabled:opacity-40";
+
+const areas = ["", "Uttara", "Mirpur", "Dhanmondi"];
+const field = "rounded-full border border-gray-200 bg-white px-5 py-3 shadow-sm outline-none focus:border-green-500";
+const pageButton = "rounded-full border border-green-600 px-5 py-2 text-green-700 hover:bg-green-50 disabled:opacity-30";
 
 export default function TurfList() {
   const [search, setSearch] = useState("");
@@ -25,42 +27,66 @@ export default function TurfList() {
   }, [search, area, sort, page]);
 
   return (
-    <section id="turfs" className="mx-auto max-w-5xl scroll-mt-20 p-4">
-      <h2 className="mb-4 text-2xl font-bold">সব মাঠ</h2>
+    <section id="turfs" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-12">
+      <div className="mb-8 text-center">
+        <p className="font-semibold text-green-600">⚽ মাঠ বেছে নাও</p>
+        <h2 className="text-3xl font-bold sm:text-4xl">তোমার পরের ম্যাচ কোথায়?</h2>
+      </div>
 
-      <div className="mb-4 flex flex-col gap-2 sm:flex-row">
-        <input placeholder="মাঠ খোঁজো" className={`flex-1 ${field}`}
+      <div className="mb-4 flex flex-col gap-3 sm:flex-row">
+        <input placeholder="🔍 মাঠের নাম লেখো" className={`flex-1 ${field}`}
           onChange={(e) => { setSearch(e.target.value); setPage(1); }} />
-        <select className={field} onChange={(e) => { setArea(e.target.value); setPage(1); }}>
-          <option value="">সব এলাকা</option>
-          <option>Uttara</option>
-          <option>Mirpur</option>
-          <option>Dhanmondi</option>
-        </select>
         <select className={field} onChange={(e) => { setSort(e.target.value); setPage(1); }}>
           <option value="asc">কম দাম আগে</option>
           <option value="desc">বেশি দাম আগে</option>
         </select>
       </div>
 
-      {error && <p className="text-red-600">{error}</p>}
-      {!data && !error && <p>Loading...</p>}
-      {data?.turfs.length === 0 && <p>কোনো মাঠ পাওয়া যায়নি</p>}
+      <div className="mb-8 flex flex-wrap justify-center gap-2">
+        {areas.map((a) => (
+          <button key={a} onClick={() => { setArea(a); setPage(1); }}
+            className={`rounded-full px-5 py-2 text-sm font-medium transition ${
+              area === a ? "bg-green-600 text-white shadow" : "bg-gray-100 text-gray-700 hover:bg-green-100"
+            }`}>
+            {a || "সব এলাকা"}
+          </button>
+        ))}
+      </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {error && <p className="text-center text-red-600">{error}</p>}
+      {data?.turfs.length === 0 && <p className="text-center text-gray-500">কোনো মাঠ পাওয়া যায়নি</p>}
+
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {!data && !error && [1, 2, 3].map((n) => (
+          <div key={n} className="h-64 animate-pulse rounded-3xl bg-gray-100" />
+        ))}
+
         {data?.turfs.map((turf) => (
           <Link key={turf.id} href={`/turfs/${turf.id}`}
-            className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-green-500 hover:shadow-lg">
-            <h3 className="font-bold">{turf.name}</h3>
-            <p className="text-gray-600">{turf.location}</p>
-            <p className="mt-2 font-semibold text-green-600">৳{turf.pricePerHour} / ঘণ্টা</p>
+            className="group overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-md transition hover:-translate-y-2 hover:shadow-2xl">
+            <div className="relative h-36 bg-gradient-to-br from-green-500 to-emerald-800">
+              <div className="absolute inset-3 rounded border-2 border-white/40" />
+              <div className="absolute inset-y-3 left-1/2 border-l-2 border-white/40" />
+              <div className="absolute left-1/2 top-1/2 h-14 w-14 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/40" />
+              <span className="absolute right-4 top-4 rounded-full bg-white px-3 py-1 text-sm font-bold text-green-700 shadow">
+                ৳{turf.pricePerHour}/ঘণ্টা
+              </span>
+            </div>
+            <div className="p-5">
+              <h3 className="text-lg font-bold">{turf.name}</h3>
+              <p className="text-sm text-gray-500">📍 {turf.location}</p>
+              <p className="mt-4 font-semibold text-green-600">
+                Slot book করো <span className="inline-block transition group-hover:translate-x-2">→</span>
+              </p>
+            </div>
           </Link>
         ))}
       </div>
 
-      <div className="mt-4 flex gap-2">
-        <button disabled={page <= 1} onClick={() => setPage(page - 1)} className={pageButton}>আগের</button>
-        <button disabled={page >= (data?.totalPages ?? 1)} onClick={() => setPage(page + 1)} className={pageButton}>পরের</button>
+      <div className="mt-10 flex items-center justify-center gap-4">
+        <button disabled={page <= 1} onClick={() => setPage(page - 1)} className={pageButton}>← আগের</button>
+        <span className="text-sm text-gray-500">{page} / {data?.totalPages || 1}</span>
+        <button disabled={page >= (data?.totalPages ?? 1)} onClick={() => setPage(page + 1)} className={pageButton}>পরের →</button>
       </div>
     </section>
   );
