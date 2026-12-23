@@ -7,7 +7,7 @@ import { User } from "./user";
 
 const menu = {
     PLAYER: [["/dashboard", "Booking"], ["/turfs", "মাঠ খোঁজো"]],
-  OWNER: [["/dashboard", "Booking Request"], ["/dashboard/turfs", "আমার মাঠ"]],
+  OWNER: [["/dashboard", "Booking Request"], ["/dashboard/turfs", "Field"]],
   ADMIN: [["/dashboard", "Payments"], ["/dashboard/users", "Users"]],
 };
 

@@ -46,12 +46,12 @@ export default function Navbar() {
 
   const navLinks = [
     { label: "Home", href: "/", icon: <Home className="h-3.5 w-3.5" /> },
-    { label: "Turfs", href: "/#turfs", icon: <MapPin className="h-3.5 w-3.5" /> },
+    { label: "Turfs", href: "/turfs", icon: <MapPin className="h-3.5 w-3.5" /> },
   ];
 
   return (
     <nav className="sticky top-0 z-50 border-b border-gray-200 bg-white/95 shadow-sm backdrop-blur">
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-2.5">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
         {/* Left: Brand Logo */}
         <Link href="/" className="flex shrink-0 items-center gap-2 text-xl font-bold text-green-700">
           <img src="/logo.svg" alt="MathBook logo" className="h-9 w-9" />

@@ -60,14 +60,22 @@ export default function TurfDetails() {
             <li>Payment না হলে ৩০ মিনিট পর পরবর্তী booking-এর সময় slot ছেড়ে দেওয়া হয়</li>
           </ul>
         </div>
-        
+
         <form onSubmit={book} className="mt-6 flex flex-col gap-3">
           <input type="date" name="date" required className={input} />
-          <select name="startHour" className={input}>
-            {Array.from({ length: 17 }, (_, i) => i + 6).map((h) => (
-              <option key={h} value={h}>{h}:00 - {h + 1}:00</option>
-            ))}
-          </select>
+          <fieldset>
+  <legend className="mb-2 font-semibold">🕒 সময় বেছে নাও</legend>
+  <div className="grid grid-cols-3 gap-2">
+    {Array.from({ length: 17 }, (_, i) => i + 6).map((h) => (
+      <label key={h} className="cursor-pointer">
+        <input type="radio" name="startHour" value={h} required className="peer sr-only" />
+        <span className="block rounded-lg border border-gray-200 py-2 text-center text-sm transition hover:border-green-500 peer-checked:border-green-600 peer-checked:bg-green-600 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-green-400">
+          {h}:00
+        </span>
+      </label>
+    ))}
+  </div>
+</fieldset>
           {message && <p className="text-red-600">{message}</p>}
           <button disabled={loading} className="rounded-lg bg-green-600 p-3 text-white disabled:opacity-60">
             {loading ? "Loading..." : "Book ও Pay করো"}
