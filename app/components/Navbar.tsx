@@ -54,7 +54,7 @@ export default function Navbar() {
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
         {/* Left: Brand Logo */}
         <Link href="/" className="flex shrink-0 items-center gap-2 text-xl font-bold text-green-700">
-          <img src="/logo.svg" alt="MathBook logo" className="h-9 w-9" />
+          <img src="/logo1.jpg" alt="MathBook logo" className="h-9 w-9" />
           <span>মাঠবুক</span>
         </Link>
 
