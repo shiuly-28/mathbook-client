@@ -8,6 +8,7 @@ type Booking = {
 };
 
 const paid = ["PAID", "APPROVED", "COMPLETED"];
+const perPage = 5;
 
 const badge: Record<string, string> = {
   PENDING: "bg-yellow-100 text-yellow-700",
@@ -19,11 +20,13 @@ const badge: Record<string, string> = {
 
 const button = "rounded-lg px-4 py-2 text-sm font-medium transition";
 const solid = `${button} text-white`;
+const pageButton = "rounded-lg border px-4 py-2 disabled:opacity-40";
 
 export default function Dashboard() {
   const { name, role } = useUser();
   const [bookings, setBookings] = useState<Booking[] | null>(null);
   const [error, setError] = useState("");
+  const [page, setPage] = useState(1);
 
   const load = useCallback(() => {
     fetch("/api/bookings")
@@ -55,6 +58,10 @@ export default function Dashboard() {
     { label: role === "PLAYER" ? "মোট খরচ" : "মোট আয়", value: `৳${total}`, color: "from-sky-500 to-blue-700" },
   ];
 
+  const pages = Math.max(1, Math.ceil(bookings.length / perPage));
+  const current = Math.min(page, pages);
+  const shown = bookings.slice((current - 1) * perPage, current * perPage);
+
   return (
     <>
       <h1 className="text-2xl font-bold">স্বাগতম, {name}</h1>
@@ -77,7 +84,7 @@ export default function Dashboard() {
       )}
 
       <div className="space-y-3">
-        {bookings.map((b) => (
+        {shown.map((b) => (
           <div key={b.id}
             className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:shadow-md">
             <div>
@@ -118,6 +125,14 @@ export default function Dashboard() {
           </div>
         ))}
       </div>
+
+      {pages > 1 && (
+        <div className="mt-6 flex items-center justify-center gap-4">
+          <button disabled={current <= 1} onClick={() => setPage(current - 1)} className={pageButton}>← আগের</button>
+          <span className="text-sm text-gray-500">{current} / {pages}</span>
+          <button disabled={current >= pages} onClick={() => setPage(current + 1)} className={pageButton}>পরের →</button>
+        </div>
+      )}
     </>
   );
 }
