@@ -5,6 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -111,7 +112,6 @@ export default function Hero() {
           0
         );
 
-      // ৪. ডেস্কটপে মাউস প্যারালাক্স (Mouse Move Parallax)
       if (window.matchMedia("(min-width: 768px)").matches) {
         const hX = gsap.quickTo(headlineMouseRef.current, "x", {
           duration: 0.6,
@@ -253,21 +253,21 @@ export default function Hero() {
         <div className="pointer-events-none absolute inset-x-0 bottom-6 sm:bottom-8 z-[45] mx-auto flex max-w-[1440px] items-end justify-between gap-4 px-5 sm:px-10">
           {/* Bottom-Left CTA */}
           <div
-            ref={(el) => {
-              uiFadeRefs.current[0] = el;
-            }}
-            className="pointer-events-auto"
-          >
-            <a
-              href="#turfs"
-              className="group inline-flex items-center gap-3 rounded-full bg-emerald-500 py-2.5 pl-6 pr-2.5 text-sm font-bold text-slate-950 shadow-[0_14px_34px_rgba(16,185,129,0.35)] transition-all duration-300 hover:bg-emerald-400"
-            >
-              <span>মাঠ দেখো</span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-emerald-700 transition-transform duration-300 group-hover:rotate-45">
-                <ArrowUpRight className="h-4 w-4" />
-              </span>
-            </a>
-          </div>
+  ref={(el) => {
+    uiFadeRefs.current[0] = el;
+  }}
+  className="pointer-events-auto"
+>
+  <Link
+    href="/turfs"
+    className="group inline-flex items-center gap-3 rounded-full bg-emerald-500 py-2.5 pl-6 pr-2.5 text-sm font-bold text-slate-950 shadow-[0_14px_34px_rgba(16,185,129,0.35)] transition-all duration-300 hover:bg-emerald-400"
+  >
+    <span>মাঠ দেখো</span>
+    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-emerald-700 transition-transform duration-300 group-hover:rotate-45">
+      <ArrowUpRight className="h-4 w-4" />
+    </span>
+  </Link>
+</div>
 
           {/* Bottom-Right Caption */}
           <div
