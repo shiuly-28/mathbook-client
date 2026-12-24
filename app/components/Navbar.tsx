@@ -51,7 +51,7 @@ export default function Navbar() {
 
   return (
     <nav className="sticky top-0 z-50 border-b border-gray-200 bg-white/95 shadow-sm backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
         {/* Left: Brand Logo */}
         <Link href="/" className="flex shrink-0 items-center gap-2 text-xl font-bold text-green-700">
           <img src="/logo.svg" alt="MathBook logo" className="h-9 w-9" />
@@ -59,7 +59,7 @@ export default function Navbar() {
         </Link>
 
         {/* Center: Pill Navigation (Original White/Green Theme) */}
-        <div className="hidden items-center gap-1 rounded-full border border-gray-200 bg-gray-100/80 px-1.5 py-1 sm:flex">
+        <div className="order-last flex w-full items-center justify-center gap-1 rounded-full border border-gray-200 bg-gray-100/80 px-1.5 py-1 sm:order-none sm:w-auto">
           {navLinks.map((item) => {
             const isActive = item.href === "/" ? path === "/" : path.startsWith(item.href);
             return (

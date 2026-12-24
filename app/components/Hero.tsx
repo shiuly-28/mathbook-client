@@ -178,8 +178,8 @@ export default function Hero() {
             }}
             className="absolute left-[8%] top-[24%] rounded-2xl border border-white/15 bg-white/10 px-4 py-3 text-white backdrop-blur-md shadow-xl"
           >
-            <p className="text-xs text-emerald-300 font-semibold">Live Slot</p>
-            <p className="text-sm font-bold">সন্ধ্যা ৬:০০ - ৭:০০</p>
+            <p className="text-xs text-emerald-300 font-semibold">Booking Slot</p>
+            <p className="text-sm font-bold">প্রতি slot ১ ঘণ্টা</p>
           </div>
 
           <div
@@ -189,7 +189,7 @@ export default function Hero() {
             className="absolute right-[9%] top-[28%] rounded-2xl border border-white/15 bg-white/10 px-4 py-3 text-white backdrop-blur-md shadow-xl"
           >
             <p className="text-xs text-emerald-300 font-semibold">
-              Instant Booking
+              Online Payment
             </p>
             <p className="text-sm font-bold">No Double Booking</p>
           </div>
